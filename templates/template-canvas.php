@@ -40,7 +40,7 @@ $storeSlogan = (string) ($data['store_slogan'] ?? 'Tiệm Sách & Thuê Sách To
 <body class="bg-[#FAF9F5] text-[#1C1C1E] font-sans antialiased selection:bg-[#E05A38]/15 selection:text-[#E05A38]">
     <?= $BP_ADMIN_BAR ?? '' ?>
     <?= $content ?>
-    <script src="/assets/modules/BookPress/js/storefront.js"></script>
+    <script src="/assets/modules/BookPress/bookpress-nhanh-screens.CJwoI_br.js"></script>
 </body>
 </html>
 
