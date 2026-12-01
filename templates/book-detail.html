@@ -181,7 +181,7 @@
 
                         <!-- Right Actions -->
                         <div class="flex items-center gap-2">
-                            <a href="#cart"
+                            <a href="/gio-hang"
                                 class="flex items-center gap-2 px-3 py-1.5 bg-white hover:bg-[#FAF9F5] text-[#E05A38] rounded-lg transition-colors text-xs font-semibold shadow-xs">
                                 <div class="relative">
                                     <svg class="w-3.5 h-3.5 text-[#E05A38]" xmlns="http://www.w3.org/2000/svg"
@@ -331,7 +331,19 @@
                          data-site-id="{{ subsite_id }}"
                          data-rent-price="{{ product.rental_price_raw }}"
                          data-buy-price="{{ product.sale_price_raw }}"
+                         data-deposit-price="{{ product.deposit_raw }}"
+                         data-stock="{{ product.stock }}"
                          data-product-name="{{ product.name }}">
+                        <form id="bp-add-form" action="/gio-hang/add" method="post" style="display:none">
+                            <input type="hidden" name="sku" value="{{ product.sku }}">
+                            <input type="hidden" name="quantity" id="bp-form-qty" value="1">
+                            <input type="hidden" name="masterId" value="{{ product.id }}">
+                            <input type="hidden" name="title" value="{{ product.name }}">
+                            <input type="hidden" name="cover" value="{{ product.image }}">
+                            <input type="hidden" name="price" id="bp-form-price" value="0">
+                            <input type="hidden" name="type" id="bp-form-type" value="buy">
+                            <input type="hidden" name="redirect" value="/gio-hang">
+                        </form>
                         <div class="flex items-center border border-[#DDD9CE] rounded-xl bg-white p-1">
                             <button id="bp-qty-dec"
                                 data-action="qty-dec"
@@ -357,6 +369,7 @@
                                 <path d="M3 3h2l.4 2M7 13h10l4-8H5.4m1.6 8a2 2 0 100 4 2 2 0 000-4zm10 0a2 2 0 100 4 2 2 0 000-4z"/>
                             </svg><span>Mua sở hữu</span></button>
                         <button
+                            id="bp-btn-calc"
                             class="p-3 bg-[#FAF9F5] hover:bg-[#EFECE6] border border-[#DDD9CE] rounded-xl text-xs font-medium text-[#1C1C1E] flex items-center gap-1.5 transition-colors"
                             title="Mở công cụ tính tiền cọc chi tiết"><svg class="w-4 h-4 text-[#E05A38]">
                                 <path
@@ -561,7 +574,7 @@
                 </svg>
                 <span class="text-[10px] font-medium mt-1">Tra cứu</span>
             </a>
-            <a href="#cart"
+            <a href="/gio-hang"
                 class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] py-1 text-[#1C1C1E] transition-colors">
                 <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                     fill="none" stroke="currentColor" stroke-width="2">
@@ -575,5 +588,61 @@
 
     </div>
 </div>
+<script>
+(function () {
+    var box = document.getElementById('bp-cart-actions');
+    if (!box) return;
+    var form = document.getElementById('bp-add-form');
+    var qtyLabel = document.getElementById('bp-qty');
+    var formQty = document.getElementById('bp-form-qty');
+    var formPrice = document.getElementById('bp-form-price');
+    var formType = document.getElementById('bp-form-type');
+    var qty = 1;
+
+    function setQty(next) {
+        qty = Math.min(99, Math.max(1, next));
+        if (qtyLabel) qtyLabel.textContent = String(qty);
+        if (formQty) formQty.value = String(qty);
+    }
+
+    var inc = document.getElementById('bp-qty-inc');
+    var dec = document.getElementById('bp-qty-dec');
+    if (inc) inc.addEventListener('click', function () { setQty(qty + 1); });
+    if (dec) dec.addEventListener('click', function () { setQty(qty - 1); });
+
+    var stock = parseInt(box.getAttribute('data-stock') || '1', 10);
+    var soldOut = !(stock > 0);
+
+    function bindAdd(buttonId, type, priceAttr) {
+        var button = document.getElementById(buttonId);
+        if (!button) return;
+        if (soldOut) {
+            button.disabled = true;
+            button.style.opacity = '0.5';
+            button.style.cursor = 'not-allowed';
+            var label = button.querySelector('span');
+            if (label) label.textContent = 'Tạm hết';
+            return;
+        }
+        button.addEventListener('click', function () {
+            if (!form || !formPrice || !formType) return;
+            formType.value = type;
+            formPrice.value = box.getAttribute(priceAttr) || '0';
+            form.submit();
+        });
+    }
+
+    bindAdd('bp-btn-rent', 'rent', 'data-deposit-price');
+    bindAdd('bp-btn-buy', 'buy', 'data-buy-price');
+
+    var calc = document.getElementById('bp-btn-calc');
+    if (calc) {
+        calc.addEventListener('click', function () {
+            var site = box.getAttribute('data-site-id') || '';
+            window.location.href = '/bookpress/' + encodeURIComponent(site) + '/calculator';
+        });
+    }
+})();
+</script>
 <!-- /wp:group -->
  
