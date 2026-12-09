@@ -40,7 +40,32 @@ $storeSlogan = (string) ($data['store_slogan'] ?? 'Tiệm Sách & Thuê Sách To
 <body class="bg-[#FAF9F5] text-[#1C1C1E] font-sans antialiased selection:bg-[#E05A38]/15 selection:text-[#E05A38]">
     <?= $BP_ADMIN_BAR ?? '' ?>
     <?= $content ?>
-    <script src="/assets/modules/BookPress/bookpress-nhanh-screens.CbMyBi4V.js"></script>
+    <?php
+    // Resolve the hashed SPA bundle from the Vite manifest so a rebuild never
+    // leaves a stale script URL behind.
+    $bpScreensScript = '';
+    $bpManifestFile = (function_exists('base_path') ? base_path('public/assets/modules/BookPress/.vite/manifest.json') : __DIR__ . '/../../../../public/assets/modules/BookPress/.vite/manifest.json');
+    if (is_file($bpManifestFile)) {
+        $bpManifest = json_decode((string) file_get_contents($bpManifestFile), true);
+        foreach ((array) $bpManifest as $bpEntry) {
+            if (!empty($bpEntry['isEntry']) && !empty($bpEntry['file'])) {
+                $bpScreensScript = '/assets/modules/BookPress/' . ltrim((string) $bpEntry['file'], '/');
+                break;
+            }
+        }
+    }
+    if ($bpScreensScript === '') {
+        foreach (glob(__DIR__ . '/../../../../public/assets/modules/BookPress/bookpress-nhanh-screens*.js') ?: [] as $bpCandidate) {
+            if (!str_ends_with($bpCandidate, '.map')) {
+                $bpScreensScript = '/assets/modules/BookPress/' . basename($bpCandidate);
+                break;
+            }
+        }
+    }
+    ?>
+    <?php if ($bpScreensScript !== ''): ?>
+    <script src="<?= htmlspecialchars($bpScreensScript, ENT_QUOTES) ?>"></script>
+    <?php endif; ?>
 </body>
 </html>
 
