@@ -66,6 +66,7 @@ $storeSlogan = (string) ($data['store_slogan'] ?? 'Tiệm Sách & Thuê Sách To
     <?php if ($bpScreensScript !== ''): ?>
     <script src="<?= htmlspecialchars($bpScreensScript, ENT_QUOTES) ?>"></script>
     <?php endif; ?>
+    <script src="/content/themes/timeless/assets/js/bookpress-storefront.js" defer></script>
 </body>
 </html>
 
