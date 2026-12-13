@@ -64,7 +64,7 @@
                             </button>
 
                             <!-- Brand Logo -->
-                            <a href="/bookpress/cheephub" class="flex items-center gap-2 text-left group">
+                            <a href="/bookpress/{{ subsite_id }}" class="flex items-center gap-2 text-left group">
                                 <div
                                     class="w-8 h-8 rounded-lg bg-white text-[#E05A38] group-hover:scale-105 transition-transform flex items-center justify-center shadow-xs">
                                     <svg class="w-4 h-4 text-[#E05A38]" xmlns="http://www.w3.org/2000/svg" width="24"
@@ -106,11 +106,11 @@
 
                             <!-- Primary Navigation Links (Desktop) -->
                             <nav class="hidden xl:flex items-center gap-1 pl-1 text-xs font-medium text-white/90">
-                                <a href="#catalog"
+                                <a href="/bookpress/{{ subsite_id }}/catalog"
                                     class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/15 transition-colors bg-white/25 text-white font-bold">
                                     Tủ sách
                                 </a>
-                                <a href="#rental-guide"
+                                <a href="/bookpress/{{ subsite_id }}/rental-guide"
                                     class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/15 transition-colors flex items-center gap-1">
                                     <svg class="w-3 h-3 text-amber-200" xmlns="http://www.w3.org/2000/svg" width="24"
                                         height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -122,7 +122,7 @@
                                     </svg>
                                     <span>Thuê 20k/45 ngày</span>
                                 </a>
-                                <a href="#clearance"
+                                <a href="/bookpress/{{ subsite_id }}/catalog?sort=price_asc"
                                     class="px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#1C1C1E] font-bold transition-colors flex items-center gap-1 shadow-xs">
                                     <svg class="w-3 h-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -133,7 +133,7 @@
                                     </svg>
                                     <span>Xả kho từ 9k</span>
                                 </a>
-                                <a href="#calculator"
+                                <a href="/bookpress/{{ subsite_id }}/calculator"
                                     class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/15 transition-colors flex items-center gap-1">
                                     <svg class="w-3 h-3 text-amber-200" xmlns="http://www.w3.org/2000/svg" width="24"
                                         height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -151,7 +151,7 @@
                                     </svg>
                                     <span>Tính cọc</span>
                                 </a>
-                                <a href="#tracking"
+                                <a href="/bookpress/{{ subsite_id }}/tracking"
                                     class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/15 transition-colors flex items-center gap-1">
                                     <svg class="w-3 h-3 text-amber-200" xmlns="http://www.w3.org/2000/svg" width="24"
                                         height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -166,8 +166,8 @@
 
                         <!-- Central Search Input -->
                         <div class="flex-1 max-w-xs md:max-w-sm relative hidden sm:block">
-                            <div class="relative flex items-center">
-                                <input type="text" placeholder="Tìm sách, tác giả..."
+                            <form method="get" action="{{ catalog_url }}" class="relative flex items-center">
+                                <input type="text" name="q" placeholder="Tìm sách, tác giả..."
                                     class="w-full pl-8 pr-8 py-1.5 bg-white border border-transparent focus:outline-none rounded-lg text-xs text-[#1C1C1E] placeholder:text-[#8C877D] shadow-xs" />
                                 <svg class="w-3.5 h-3.5 text-[#8C877D] absolute left-2.5 pointer-events-none"
                                     xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -176,12 +176,12 @@
                                     <circle cx="11" cy="11" r="8" />
                                     <path d="m21 21-4.3-4.3" />
                                 </svg>
-                            </div>
+                            </form>
                         </div>
 
                         <!-- Right Actions -->
                         <div class="flex items-center gap-2">
-                            <a href="#cart"
+                            <a id="bp-header-cart" data-bp-site-id="{{ subsite_id }}" href="/bookpress/{{ subsite_id }}/cart"
                                 class="flex items-center gap-2 px-3 py-1.5 bg-white hover:bg-[#FAF9F5] text-[#E05A38] rounded-lg transition-colors text-xs font-semibold shadow-xs">
                                 <div class="relative">
                                     <svg class="w-3.5 h-3.5 text-[#E05A38]" xmlns="http://www.w3.org/2000/svg"
@@ -193,6 +193,7 @@
                                     </svg>
                                 </div>
                                 <span class="hidden sm:inline font-bold">Giỏ</span>
+                                <span id="bp-cart-badge" class="hidden px-1.5 py-0.5 rounded-full bg-[#E05A38] text-white text-[10px] font-mono font-bold leading-none">0</span>
                             </a>
                         </div>
                     </div>
@@ -200,24 +201,28 @@
             </div>
         </header>
 <!-- wp:group {"className":"flex-1","layout":{"type":"constrained"}} -->
-<main class="flex-1 wp-block-group"><!-- wp:group {"className":"bg-[#FAF9F5] min-h-screen py-8 sm:py-12","layout":{"type":"constrained"}} -->
-<div class="bg-[#FAF9F5] min-h-screen py-8 sm:py-12 wp-block-group"><div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6"><div class="flex items-center justify-between"><button class="hover:text-[#1C1C1E] text-xs text-[#706D65] flex items-center gap-1 font-medium transition-colors"><svg class="w-3.5 h-3.5"><path d="M15 19l-7-7 7-7"/><path d="M14 4v16m-6 0h14"/></svg><span>Quay lại giỏ hàng</span></button><span class="text-xs text-[#8C877D]">Hoàn tất đơn thuê sách</span></div>
-<div class="bg-white rounded-3xl border border-[#DDD9CE] shadow-sm p-6 sm:p-10 space-y-2"><div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF0ED] text-[#E05A38] text-xs font-bold uppercase tracking-wider"><svg class="w-4 h-4"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span>Thanh toán &amp; xác nhận đơn hàng</span></div>
-<h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#1C1C1E]">Xác Nhận Đơn Thuê Sách</h1>
-<p class="text-xs sm:text-sm text-[#706D65] max-w-xl leading-relaxed">Kiểm tra lại đơn hàng trước khi đặt cọc. Số tiền cọc sẽ được chuyển khoản ngay sau khi bạn nhấn xác nhận và đơn hàng sẽ được xử lý trong vòng 2 giờ.</p></div>
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-<div class="lg:col-span-7 bg-white rounded-2xl border border-[#DDD9CE] shadow-sm p-6 sm:p-8 space-y-6"><div class="flex items-center justify-between pb-4 border-b border-[#F0EFEA]"><h2 class="font-serif text-lg font-bold text-[#1C1C1E]">Sách trong đơn hàng</h2><span class="font-mono text-sm font-bold text-[#E05A38]">2 cuốn</span></div>
-<div class="divide-y divide-[#F0EFEA] space-y-4"><div class="flex items-center gap-4"><div class="flex items-center gap-3"><img class="w-10 h-14 object-cover rounded-lg bg-[#F5F3EC] border border-[#DDD9CE]" src="/content/themes/timeless/assets/images/book_reading_culture_rental_1790916250880.jpg"/><div><div class="font-semibold text-sm text-[#1C1C1E] line-clamp-1">Thiên Nhiên Việt Nam - Địa Lý Tự Nhiên Toàn Diện</div><div class="text-[10px] text-[#706D65]">Lê Bá Thảo · Thuê 45 ngày</div></div></div><div class="text-right shrink-0"><div class="font-mono font-semibold text-sm text-[#1C1C1E]">110.000₫</div><div class="text-[10px] text-[#706D65]">Số lượng: 1</div></div></div>
-<div class="flex items-center gap-4"><div class="flex items-center gap-3"><div class="w-10 h-14 object-cover rounded-lg bg-[#F5F3EC] border border-[#DDD9CE] flex items-center justify-center text-[10px] font-bold text-[#706D65]">Sách 2</div><div><div class="font-semibold text-sm text-[#1C1C1E] line-clamp-1">Truyện Kiều - Bản Dịch Hiện Đại</div><div class="text-[10px] text-[#706D65]">Nguyễn Du · Thuê 45 ngày</div></div></div><div class="text-right shrink-0"><div class="font-mono font-semibold text-sm text-[#1C1C1E]">70.000₫</div><div class="text-[10px] text-[#706D65]">Số lượng: 1</div></div></div></div>
-<div class="p-4 rounded-xl bg-[#FAF9F5] border border-[#E8E6DF] space-y-2"><div class="flex justify-between text-xs mb-2"><span class="text-[#1C1C1E] font-medium">Tổng giá trị bìa sách:</span><span class="font-mono font-bold text-sm text-[#1C1C1E]">180.000₫</span></div><div class="flex justify-between text-xs mb-2"><span class="text-[#706D65]">Phí thuê (2 cuốn × 20.000₫):</span><span class="font-mono font-bold text-sm text-[#E05A38]">- 40.000₫</span></div><div class="pt-3 border-t border-[#E8E6DF]"><div class="flex justify-between items-center"><span class="font-semibold text-[#1C1C1E]">Tiền cọc cần đặt ban đầu:</span><span class="font-mono text-xl font-bold text-[#E05A38]">140.000₫</span></div><div class="text-[10px] text-[#706D65] mt-1">Số tiền này sẽ được hoàn trả (trừ 40.000₫ phí thuê) khi bạn hoàn trả sách nguyên vẹn.</div></div></div>
-<div class="space-y-2"><h3 class="font-serif text-base font-bold text-[#1C1C1E]">Hình thức thanh toán cọc:</h3>
-<div class="space-y-2"><button class="w-full flex items-center justify-between py-3 rounded-xl border bg-[#FAF9F5] border-[#DDD9CE] hover:bg-[#EFECE6] transition-colors"><div class="flex items-center gap-3"><div class="w-6 h-6 rounded-full bg-[#1C1C1E] text-white flex items-center justify-center text-[10px]">✓</div><div><div class="text-xs font-semibold text-[#1C1C1E]">Chuyển khoản ngân hàng</div><div class="text-[10px] text-[#706D65]">MB Bank · 0123456789 · Nguyễn Văn Minh</div></div></div><div class="w-4 h-4 text-[#8C877D]"><svg><circle cx="12" cy="12" r="10"/></svg></div></button><button class="w-full py-3 rounded-xl bg-[#1C1C1E] text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-xs transition-colors hover:bg-[#333336]"><svg class="w-4 h-4"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"/><path d="M12 11a1 1 0 100 2 1 1 0 000-2zm-2 4a1 1 0 011-1h2a1 1 0 110 2H11a1 1 0 01-1-1z"/></svg><span>Thanh toán MoMo / VNPay</span></button></div></div></div>
-<div class="lg:col-span-5 bg-white rounded-2xl border border-[#DDD9CE] shadow-sm p-6 sm:p-8 sticky top-4 space-y-6"><div><h3 class="font-serif text-base font-bold text-[#1C1C1E]">Tóm tắt đơn hàng</h3><div class="mt-3 space-y-3 text-xs"><div class="flex justify-between"><span class="text-[#5A574F]">Tổng giá trị sách:</span><span class="font-mono font-semibold text-[#1C1C1E]">180.000₫</span></div><div class="flex justify-between"><span class="text-[#706D65]">Phí thuê dịch vụ:</span><span class="font-mono font-semibold text-[#E05A38]">- 40.000₫</span></div><div class="flex justify-between pt-3 border-t border-[#F0EFEA]"><span class="font-bold text-[#1C1C1E]">Tiền cọc cần đặt:</span><span class="font-mono text-sm font-bold text-[#E05A38]">140.000₫</span></div></div></div>
-<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-2 text-xs text-amber-900"><div class="font-bold text-xs uppercase tracking-wider">Lưu ý</div><ul class="list-disc pl-4 space-y-1"><li>Tiền cọc sẽ được hoàn trả khi sách hoàn trả nguyên vẹn.</li><li>Hạn đọc: 45 ngày kể từ ngày nhận sách.</li><li>Hoàn cọc trong vòng 24h sau khi kho nhận lại sách.</li></ul></div>
-<button class="w-full py-3 bg-[#E05A38] hover:bg-[#c94d2d] text-white text-sm font-bold rounded-xl flex items-center justify-center gap-2 transition-colors shadow-xs"><svg class="w-4 h-4"><path d="M5 13l4 4L19 7"/><path d="M5 5h14v2H5z"/></svg><span>Xác nhận và đặt cọc ngay</span></button>
-<p class="text-[11px] text-center text-[#706D65] mt-2">Bằng cách nhấn xác nhận, bạn đồng ý với <a class="text-[#E05A38] underline text-sm">Điều khoản thuê sách</a> và <a class="text-[#E05A38] underline text-sm">Chính sách bảo mật</a>.</p></div>
-</div></div></div></div></main>
-<!-- /wp:group -->
+<main class="flex-1 wp-block-group">
+    <div class="bg-[#FAF9F5] min-h-screen py-8 sm:py-12"
+         id="bp-checkout-page"
+         data-site-id="{{ subsite_id }}"
+         data-cart-url="/bookpress/{{ subsite_id }}/cart"
+         data-catalog-url="/bookpress/{{ subsite_id }}/catalog">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex items-center justify-between">
+                <a href="/bookpress/{{ subsite_id }}/cart" class="hover:text-[#1C1C1E] text-xs text-[#706D65] flex items-center gap-1 font-medium transition-colors">← Quay lại giỏ hàng</a>
+                <span class="text-xs text-[#8C877D]">Hoàn tất đơn hàng BookPress</span>
+            </div>
+            <div class="bg-white rounded-3xl border border-[#DDD9CE] shadow-sm p-6 sm:p-8 space-y-2">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF0ED] text-[#E05A38] text-xs font-bold uppercase tracking-wider">Thanh toán &amp; xác nhận đơn hàng</div>
+                <h1 class="font-serif text-2xl sm:text-3xl font-bold text-[#1C1C1E]">Xác Nhận Đơn Hàng</h1>
+                <p class="text-xs sm:text-sm text-[#706D65] max-w-xl leading-relaxed">Kiểm tra lại sách và nhập thông tin nhận hàng. Đơn hàng sẽ được xử lý trực tiếp bởi cửa hàng.</p>
+            </div>
+            <div id="bp-checkout-content">
+                <div class="bg-white rounded-2xl border border-[#DDD9CE] p-8 text-center text-sm text-[#706D65]">Đang tải thông tin đơn hàng…</div>
+            </div>
+        </div>
+    </div>
+</main>
 <!-- /wp:group -->
 <!-- 3. FOOTER -->
         <footer class="bg-[#1C1C1E] text-[#EDEAE2] border-t border-[#333336] pt-12 pb-24 md:pb-12 text-xs">
@@ -361,7 +366,7 @@
         <!-- 4. MOBILE BOTTOM BAR (Fixed) -->
         <nav
             class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FAF9F5]/95 backdrop-blur-md border-t border-[#E8E6DF] px-2 py-1 flex items-center justify-around shadow-[0_-4px_16px_rgba(0,0,0,0.04)]">
-            <a href="/bookpress/cheephub"
+            <a href="/bookpress/{{ subsite_id }}"
                 class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] py-1 text-[#E05A38] transition-colors">
                 <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                     fill="none" stroke="currentColor" stroke-width="2">
@@ -405,7 +410,7 @@
                 </svg>
                 <span class="text-[10px] font-medium mt-1">Tra cứu</span>
             </a>
-            <a href="#cart"
+            <a href="/bookpress/{{ subsite_id }}/cart"
                 class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] py-1 text-[#1C1C1E] transition-colors">
                 <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                     fill="none" stroke="currentColor" stroke-width="2">
