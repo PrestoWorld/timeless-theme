@@ -87,6 +87,20 @@
     return m ? decodeURIComponent(m[1]) : '';
   }
 
+  // Storefront URLs are clean on a custom-domain host (sachcugiare.vn/cart —
+  // nginx maps them to /bookpress/{siteId}/cart internally) and prefixed on
+  // the main host (/bookpress/{siteId}/cart). The browser URL tells which
+  // shape this host uses: prefixed pages live under /bookpress/{siteId}/.
+  function storefrontPath(siteId, path) {
+    var tail = '/' + String(path || '').replace(/^\/+/, '');
+    var prefixed = /^\/bookpress\/[^/]+(\/|$)/.test(window.location.pathname);
+    if (!prefixed) {
+      return tail;
+    }
+    var base = '/bookpress/' + encodeURIComponent(siteId || '');
+    return tail === '/' ? base : base + tail;
+  }
+
   async function apiRequest(url, options) {
     var opts = Object.assign({ credentials: 'include' }, options || {});
     opts.headers = Object.assign({ Accept: 'application/json' }, opts.headers || {});
@@ -127,7 +141,7 @@
   if (box) {
     var qtyLabel = document.getElementById('bp-qty');
     var siteId = box.getAttribute('data-site-id') || currentSiteId;
-    var cartUrl = box.getAttribute('data-cart-url') || ('/bookpress/' + encodeURIComponent(siteId) + '/cart');
+    var cartUrl = box.getAttribute('data-cart-url') || storefrontPath(siteId, 'cart');
     var qty = 1;
 
     function setQty(next) {
@@ -222,7 +236,7 @@
     var calc = document.getElementById('bp-btn-calc');
     if (calc) {
       calc.addEventListener('click', function () {
-        window.location.href = '/bookpress/' + encodeURIComponent(siteId) + '/calculator';
+        window.location.href = storefrontPath(siteId, 'calculator');
       });
     }
 
@@ -233,7 +247,7 @@
           window.history.back();
           return;
         }
-        window.location.href = '/bookpress/' + encodeURIComponent(siteId) + '/catalog';
+        window.location.href = storefrontPath(siteId, 'catalog');
       });
     }
 
@@ -263,8 +277,8 @@
   var cartPage = document.getElementById('bp-cart-page');
   if (cartPage) {
     var cartSiteId = cartPage.getAttribute('data-site-id') || currentSiteId;
-    var catalogUrl = cartPage.getAttribute('data-catalog-url') || ('/bookpress/' + encodeURIComponent(cartSiteId) + '/catalog');
-    var checkoutUrl = cartPage.getAttribute('data-checkout-url') || ('/bookpress/' + encodeURIComponent(cartSiteId) + '/checkout');
+    var catalogUrl = cartPage.getAttribute('data-catalog-url') || storefrontPath(cartSiteId, 'catalog');
+    var checkoutUrl = cartPage.getAttribute('data-checkout-url') || storefrontPath(cartSiteId, 'checkout');
     var cartContainer = document.getElementById('bp-cart-content');
 
     function renderCartPage(data) {
@@ -412,8 +426,8 @@
   var checkoutPage = document.getElementById('bp-checkout-page');
   if (checkoutPage) {
     var ckSiteId = checkoutPage.getAttribute('data-site-id') || currentSiteId;
-    var ckCartUrl = checkoutPage.getAttribute('data-cart-url') || ('/bookpress/' + encodeURIComponent(ckSiteId) + '/cart');
-    var ckCatalogUrl = checkoutPage.getAttribute('data-catalog-url') || ('/bookpress/' + encodeURIComponent(ckSiteId) + '/catalog');
+    var ckCartUrl = checkoutPage.getAttribute('data-cart-url') || storefrontPath(ckSiteId, 'cart');
+    var ckCatalogUrl = checkoutPage.getAttribute('data-catalog-url') || storefrontPath(ckSiteId, 'catalog');
     var ckBody = document.getElementById('bp-checkout-content');
     var selectedPayment = 'cod';
 
@@ -568,7 +582,7 @@
                 '</div>' +
                 '<div class="flex flex-wrap items-center justify-center gap-3 pt-2">' +
                   '<a href="' + escapeHtml(ckCatalogUrl) + '" class="px-6 py-3 rounded-xl bg-[#E05A38] hover:bg-[#c94d2d] text-white text-sm font-semibold">Tiếp tục mua sách</a>' +
-                  '<a href="/bookpress/' + encodeURIComponent(ckSiteId) + '" class="px-6 py-3 rounded-xl border border-[#DDD9CE] hover:border-[#1C1C1E] text-[#1C1C1E] text-sm font-semibold">Về trang chủ cửa hàng</a>' +
+                  '<a href="' + escapeHtml(storefrontPath(ckSiteId, '')) + '" class="px-6 py-3 rounded-xl border border-[#DDD9CE] hover:border-[#1C1C1E] text-[#1C1C1E] text-sm font-semibold">Về trang chủ cửa hàng</a>' +
                 '</div>' +
               '</div>';
           } catch (err) {
