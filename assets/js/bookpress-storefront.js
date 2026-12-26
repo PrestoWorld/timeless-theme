@@ -87,18 +87,27 @@
     return m ? decodeURIComponent(m[1]) : '';
   }
 
-  // Storefront URLs are clean on a custom-domain host (sachcugiare.vn/cart —
-  // nginx maps them to /bookpress/{siteId}/cart internally) and prefixed on
-  // the main host (/bookpress/{siteId}/cart). The browser URL tells which
-  // shape this host uses: prefixed pages live under /bookpress/{siteId}/.
+  // Public URLs are always clean: root-relative on a tenant host, or the
+  // canonical tenant origin when the page is reached via the main host.
+  // window.__BOOKPRESS_STOREFRONT__ is injected by template-canvas.php.
+  function storefrontConfig() {
+    return (typeof window !== 'undefined' && window.__BOOKPRESS_STOREFRONT__) || {};
+  }
+
+  function storefrontOrigin() {
+    var origin = storefrontConfig().origin || '';
+    return String(origin).replace(/\/+$/, '');
+  }
+
+  function apiBase() {
+    var base = storefrontConfig().apiUrl || '/api';
+    return String(base).replace(/\/+$/, '');
+  }
+
   function storefrontPath(siteId, path) {
     var tail = '/' + String(path || '').replace(/^\/+/, '');
-    var prefixed = /^\/bookpress\/[^/]+(\/|$)/.test(window.location.pathname);
-    if (!prefixed) {
-      return tail;
-    }
-    var base = '/bookpress/' + encodeURIComponent(siteId || '');
-    return tail === '/' ? base : base + tail;
+    var origin = storefrontOrigin();
+    return (origin + tail) || '/';
   }
 
   async function apiRequest(url, options) {
@@ -129,7 +138,7 @@
   // Load cart badge on all BookPress storefront pages.
   var currentSiteId = resolveSiteId();
   if (currentSiteId && document.getElementById('bp-cart-badge')) {
-    apiRequest('/bookpress/api/' + encodeURIComponent(currentSiteId) + '/cart')
+    apiRequest(apiBase() + '/cart')
       .then(function (data) {
         updateBadge(data.item_count || 0);
       })
@@ -206,7 +215,7 @@
         button.innerHTML = '<span>Đang thêm vào giỏ…</span>';
 
         try {
-          var data = await apiRequest('/bookpress/api/' + encodeURIComponent(siteId) + '/cart/items', {
+          var data = await apiRequest(apiBase() + '/cart/items', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -273,7 +282,7 @@
     }
   }
 
-  // ── 2. BOOKPRESS CART PAGE (/bookpress/{siteId}/cart) ──────────────────
+  // ── 2. BOOKPRESS CART PAGE (/cart) ───────────────────────────────────
   var cartPage = document.getElementById('bp-cart-page');
   if (cartPage) {
     var cartSiteId = cartPage.getAttribute('data-site-id') || currentSiteId;
@@ -376,7 +385,7 @@
     }
 
     function refreshCartPage() {
-      apiRequest('/bookpress/api/' + encodeURIComponent(cartSiteId) + '/cart')
+      apiRequest(apiBase() + '/cart')
         .then(renderCartPage)
         .catch(function (err) {
           if (cartContainer) {
@@ -392,7 +401,7 @@
         var key = qtyBtn.getAttribute('data-item-key') || '';
         var nextQty = parseInt(qtyBtn.getAttribute('data-next-qty') || '0', 10);
         try {
-          var data = await apiRequest('/bookpress/api/' + encodeURIComponent(cartSiteId) + '/cart/items/' + encodeURIComponent(key), {
+          var data = await apiRequest(apiBase() + '/cart/items/' + encodeURIComponent(key), {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ quantity: nextQty })
@@ -408,7 +417,7 @@
       if (rmBtn) {
         var rmKey = rmBtn.getAttribute('data-bp-cart-remove') || '';
         try {
-          var rmData = await apiRequest('/bookpress/api/' + encodeURIComponent(cartSiteId) + '/cart/items/' + encodeURIComponent(rmKey), {
+          var rmData = await apiRequest(apiBase() + '/cart/items/' + encodeURIComponent(rmKey), {
             method: 'DELETE'
           });
           renderCartPage(rmData);
@@ -422,7 +431,7 @@
     refreshCartPage();
   }
 
-  // ── 3. BOOKPRESS CHECKOUT PAGE (/bookpress/{siteId}/checkout) ──────────
+  // ── 3. BOOKPRESS CHECKOUT PAGE (/checkout) ───────────────────────────
   var checkoutPage = document.getElementById('bp-checkout-page');
   if (checkoutPage) {
     var ckSiteId = checkoutPage.getAttribute('data-site-id') || currentSiteId;
@@ -557,7 +566,7 @@
 
           var fd = new FormData(formEl);
           try {
-            var resData = await apiRequest('/bookpress/api/' + encodeURIComponent(ckSiteId) + '/checkout', {
+            var resData = await apiRequest(apiBase() + '/checkout', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
@@ -612,7 +621,7 @@
       });
     });
 
-    apiRequest('/bookpress/api/' + encodeURIComponent(ckSiteId) + '/cart')
+    apiRequest(apiBase() + '/cart')
       .then(renderCheckoutForm)
       .catch(function (err) {
         if (ckBody) {

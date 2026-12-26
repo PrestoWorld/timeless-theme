@@ -40,6 +40,9 @@ $storeSlogan = (string) ($data['store_slogan'] ?? 'Tiệm Sách & Thuê Sách To
 <body class="bg-[#FAF9F5] text-[#1C1C1E] font-sans antialiased selection:bg-[#E05A38]/15 selection:text-[#E05A38]">
     <?= $BP_ADMIN_BAR ?? '' ?>
     <?= $content ?>
+    <?php if (!empty($BP_STOREFRONT_CONFIG)): ?>
+    <script>window.__BOOKPRESS_STOREFRONT__ = <?= json_encode($BP_STOREFRONT_CONFIG, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>;</script>
+    <?php endif; ?>
     <script src="/content/themes/timeless/assets/js/bookpress-storefront.js" defer></script>
 </body>
 </html>

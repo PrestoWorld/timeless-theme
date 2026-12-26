@@ -11,9 +11,9 @@
                         <span class="truncate text-[#DDD9CE]">Thuê sách toàn quốc <strong class="text-white font-semibold">20.000₫ / 45 ngày</strong> · Hoàn 100% tiền cọc trong 24h</span>
                     </div>
                     <div class="hidden md:flex items-center gap-4 text-[#A09C91] shrink-0 text-[11px]">
-                        <a href="/bookpress/{{ subsite_id }}/warehouses" class="hover:text-white transition-colors">3 Kho: Tân Bình · Q7 · Hà Nội</a>
+                        <a href="/warehouses" class="hover:text-white transition-colors">3 Kho: Tân Bình · Q7 · Hà Nội</a>
                         <a href="tel:0931335634" class="hover:text-white transition-colors">093.133.5634</a>
-                        <a href="/bookpress/{{ subsite_id }}/consignment" class="text-[#E05A38] hover:text-[#ff7856] font-semibold transition-colors">Ký gửi sách</a>
+                        <a href="/consignment" class="text-[#E05A38] hover:text-[#ff7856] font-semibold transition-colors">Ký gửi sách</a>
                     </div>
                 </div>
             </div>
@@ -22,7 +22,7 @@
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
                     <div class="flex items-center justify-between gap-3 sm:gap-6">
                         <div class="flex items-center gap-3 shrink-0">
-                            <a href="/bookpress/{{ subsite_id }}" class="flex items-center gap-2 text-left group">
+                            <a href="" class="flex items-center gap-2 text-left group">
                                 <div class="w-8 h-8 rounded-lg bg-white text-[#E05A38] group-hover:scale-105 transition-transform flex items-center justify-center shadow-xs">
                                     <svg class="w-4 h-4 text-[#E05A38]" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
                                 </div>
@@ -32,10 +32,10 @@
                                 </div>
                             </a>
                             <nav class="hidden xl:flex items-center gap-1 pl-1 text-xs font-medium text-white/90">
-                                <a href="/bookpress/{{ subsite_id }}/catalog" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/15 transition-colors">Tủ sách</a>
-                                <a href="/bookpress/{{ subsite_id }}/rental-guide" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/15 transition-colors">Thuê 20k/45 ngày</a>
-                                <a href="/bookpress/{{ subsite_id }}/calculator" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/15 transition-colors">Tính cọc</a>
-                                <a href="/bookpress/{{ subsite_id }}/tracking" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/15 transition-colors">Tra cứu</a>
+                                <a href="/catalog" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/15 transition-colors">Tủ sách</a>
+                                <a href="/rental-guide" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/15 transition-colors">Thuê 20k/45 ngày</a>
+                                <a href="/calculator" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/15 transition-colors">Tính cọc</a>
+                                <a href="/tracking" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/15 transition-colors">Tra cứu</a>
                             </nav>
                         </div>
 
@@ -47,7 +47,7 @@
                         </div>
 
                         <div class="flex items-center gap-2">
-                            <a id="bp-header-cart" data-bp-site-id="{{ subsite_id }}" href="/bookpress/{{ subsite_id }}/cart" class="flex items-center gap-2 px-3 py-1.5 bg-white hover:bg-[#FAF9F5] text-[#E05A38] rounded-lg transition-colors text-xs font-semibold shadow-xs">
+                            <a id="bp-header-cart" data-bp-site-id="{{ subsite_id }}" href="/cart" class="flex items-center gap-2 px-3 py-1.5 bg-white hover:bg-[#FAF9F5] text-[#E05A38] rounded-lg transition-colors text-xs font-semibold shadow-xs">
                                 <div class="relative">
                                     <svg class="w-3.5 h-3.5 text-[#E05A38]" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                                 </div>
@@ -66,11 +66,11 @@
             <div class="bg-[#FAF9F5] min-h-screen py-8 sm:py-12"
                  id="bp-cart-page"
                  data-site-id="{{ subsite_id }}"
-                 data-catalog-url="/bookpress/{{ subsite_id }}/catalog"
-                 data-checkout-url="/bookpress/{{ subsite_id }}/checkout">
+                 data-catalog-url="/catalog"
+                 data-checkout-url="/checkout">
                 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
                     <nav class="flex items-center gap-2 text-xs text-[#706D65]">
-                        <a href="/bookpress/{{ subsite_id }}" class="hover:text-[#1C1C1E]">Trang chủ</a>
+                        <a href="" class="hover:text-[#1C1C1E]">Trang chủ</a>
                         <span>/</span>
                         <span class="text-[#1C1C1E] font-semibold">Giỏ hàng</span>
                     </nav>
@@ -80,7 +80,7 @@
                             <h1 class="font-serif text-2xl sm:text-3xl font-bold text-[#1C1C1E]">Giỏ Hàng Của Bạn</h1>
                             <p class="text-xs sm:text-sm text-[#706D65]">Kiểm tra lại sách mua sở hữu hoặc thuê 45 ngày trước khi thanh toán.</p>
                         </div>
-                        <a href="/bookpress/{{ subsite_id }}/catalog" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#DDD9CE] hover:border-[#1C1C1E] text-xs font-semibold text-[#1C1C1E] transition-colors w-fit">← Tiếp tục chọn sách</a>
+                        <a href="/catalog" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#DDD9CE] hover:border-[#1C1C1E] text-xs font-semibold text-[#1C1C1E] transition-colors w-fit">← Tiếp tục chọn sách</a>
                     </div>
 
                     <div id="bp-cart-content">
@@ -95,16 +95,16 @@
         <footer class="bg-[#1C1C1E] text-[#EDEAE2] border-t border-[#333336] pt-10 pb-24 md:pb-10 text-xs">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[#8C877D]">
                 <div>© 2026 CheepHub · BookPress — Mua bán &amp; cho thuê sách cũ giá rẻ toàn quốc.</div>
-                <a href="/bookpress/{{ subsite_id }}/catalog" class="text-[#E05A38] hover:underline">Xem tủ sách →</a>
+                <a href="/catalog" class="text-[#E05A38] hover:underline">Xem tủ sách →</a>
             </div>
         </footer>
 
         <!-- 4. MOBILE BOTTOM BAR -->
         <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FAF9F5]/95 backdrop-blur-md border-t border-[#E8E6DF] px-2 py-1 flex items-center justify-around shadow-[0_-4px_16px_rgba(0,0,0,0.04)]">
-            <a href="/bookpress/{{ subsite_id }}" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] py-1 text-[#706D65]"><span class="text-[10px] font-medium">Trang chủ</span></a>
-            <a href="/bookpress/{{ subsite_id }}/catalog" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] py-1 text-[#706D65]"><span class="text-[10px] font-medium">Tủ sách</span></a>
-            <a href="/bookpress/{{ subsite_id }}/calculator" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] py-1 text-[#706D65]"><span class="text-[10px] font-medium">Tính cọc</span></a>
-            <a href="/bookpress/{{ subsite_id }}/cart" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] py-1 text-[#E05A38]"><span class="text-[10px] font-bold">Giỏ hàng</span></a>
+            <a href="" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] py-1 text-[#706D65]"><span class="text-[10px] font-medium">Trang chủ</span></a>
+            <a href="/catalog" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] py-1 text-[#706D65]"><span class="text-[10px] font-medium">Tủ sách</span></a>
+            <a href="/calculator" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] py-1 text-[#706D65]"><span class="text-[10px] font-medium">Tính cọc</span></a>
+            <a href="/cart" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] py-1 text-[#E05A38]"><span class="text-[10px] font-bold">Giỏ hàng</span></a>
         </nav>
 
     </div>
