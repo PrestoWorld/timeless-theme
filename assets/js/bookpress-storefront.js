@@ -280,6 +280,26 @@
         }
       });
     }
+
+    // Used-book photo gallery: click a thumbnail to swap the main image.
+    var galleryMain = document.querySelector('[data-bp-gallery-main]');
+    var galleryCounter = document.querySelector('[data-bp-gallery-counter]');
+    var galleryThumbs = document.querySelectorAll('[data-bp-gallery-src]');
+    if (galleryMain && galleryThumbs.length) {
+      galleryThumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+          var src = thumb.getAttribute('data-bp-gallery-src');
+          if (!src) return;
+          galleryMain.setAttribute('src', src);
+          if (galleryCounter) {
+            galleryCounter.textContent = (thumb.getAttribute('data-bp-gallery-index') || '1') + ' / ' + galleryThumbs.length;
+          }
+          galleryThumbs.forEach(function (el) {
+            el.classList.toggle('is-active', el === thumb);
+          });
+        });
+      });
+    }
   }
 
   // ── 2. BOOKPRESS CART PAGE (/cart) ───────────────────────────────────
