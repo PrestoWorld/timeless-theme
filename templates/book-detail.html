@@ -312,7 +312,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="mt-6 flex flex-wrap items-center gap-4 pt-4 border-t border-[#F0EFEA]"
+                            <div class="mt-6 flex flex-wrap items-center gap-3 pt-4 border-t border-[#F0EFEA]"
                                  id="bp-cart-actions"
                                  data-product-id="{{ product.id }}"
                                  data-sku="{{ product.sku }}"
@@ -325,7 +325,7 @@
                                  data-product-url="{{ product.url }}"
                                  data-cart-url="/cart"
                                  data-product-name="{{ product.name }}">
-                                <div class="flex items-center border border-[#DDD9CE] rounded-xl bg-white p-1">
+                                <div class="flex items-center border border-[#DDD9CE] rounded-xl bg-white p-1 h-12 shrink-0">
                                     <button type="button" id="bp-qty-dec"
                                         data-action="qty-dec"
                                         class="w-8 h-8 rounded-lg hover:bg-[#FAF9F5] flex items-center justify-center font-mono text-base font-bold text-[#4A4A4A] cursor-pointer">-</button>
@@ -337,20 +337,23 @@
                                 <button type="button" id="bp-btn-rent"
                                     data-action="add-to-cart"
                                     data-type="rent"
-                                    class="flex-1 py-3 px-6 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm bg-[#E05A38] hover:bg-[#c94d2d] text-white cursor-pointer"><svg
+                                    style="min-width:200px;white-space:nowrap"
+                                    class="flex-1 h-12 px-4 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm bg-[#E05A38] hover:bg-[#c94d2d] text-white cursor-pointer"><svg
                                         class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
                                     </svg><span>Thêm vào giỏ thuê ({{ product.deposit }})</span></button>
                                 <button type="button" id="bp-btn-buy"
                                     data-action="add-to-cart"
                                     data-type="buy"
-                                    class="py-3 px-5 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm bg-[#1C1C1E] hover:bg-[#333336] text-white cursor-pointer"><svg
+                                    style="white-space:nowrap"
+                                    class="h-12 px-4 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm bg-[#1C1C1E] hover:bg-[#333336] text-white cursor-pointer"><svg
                                         class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
                                     </svg><span>Mua sở hữu ({{ product.sale_price }})</span></button>
                                 <button type="button"
                                     id="bp-btn-calc"
-                                    class="p-3 bg-[#FAF9F5] hover:bg-[#EFECE6] border border-[#DDD9CE] rounded-xl text-xs font-medium text-[#1C1C1E] flex items-center gap-1.5 transition-colors cursor-pointer"
+                                    style="white-space:nowrap"
+                                    class="h-12 px-4 bg-[#FAF9F5] hover:bg-[#EFECE6] border border-[#DDD9CE] rounded-xl text-xs font-medium text-[#1C1C1E] flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0"
                                     title="Mở công cụ tính tiền cọc chi tiết"><svg class="w-4 h-4 text-[#E05A38]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                         <rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>
                                     </svg><span class="hidden sm:inline">Tính cọc</span></button>
