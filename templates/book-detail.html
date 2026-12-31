@@ -227,146 +227,170 @@
             <!-- wp:group {"className":"bg-white rounded-2xl border border-[#DDD9CE] shadow-sm p-6 sm:p-8 lg:p-10 mb-10","layout":{"type":"constrained"}} -->
             <div class="bg-white rounded-2xl border border-[#DDD9CE] shadow-sm p-6 sm:p-8 lg:p-10 mb-10 wp-block-group">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                    <!-- Left: product image (Fahasa-style gallery) -->
                     <div class="lg:col-span-5 space-y-4">
-                        <div
-                            class="relative aspect-[3/4] max-w-md mx-auto rounded-2xl overflow-hidden bg-[#F5F3EC] border border-[#DDD9CE] shadow-md">
+                        <div class="relative aspect-[3/4] max-w-md mx-auto rounded-2xl overflow-hidden bg-[#F5F3EC] border border-[#DDD9CE] shadow-md">
                             <img class="w-full h-full object-cover" src="{{ product.image }}" alt="{{ product.name }}" />
-                            <div
-                                class="absolute top-3 left-3 bg-[#1C1C1E]/90 backdrop-blur-xs text-white px-3 py-1 rounded-full text-xs font-mono font-bold flex items-center gap-1.5 shadow-sm">
+                            <div class="absolute top-3 left-3 bg-[#1C1C1E]/90 backdrop-blur-xs text-white px-3 py-1 rounded-full text-xs font-mono font-bold flex items-center gap-1.5 shadow-sm">
                                 <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                                 <span>{{ product.stock_label }}</span>
                             </div>
-                            <div
-                                class="absolute bottom-3 left-3 right-3 bg-[#E05A38] text-white py-1.5 px-3 rounded-xl text-xs font-semibold text-center shadow-md flex items-center justify-center gap-1.5">
+                            <div class="absolute bottom-3 left-3 right-3 bg-[#E05A38] text-white py-1.5 px-3 rounded-xl text-xs font-semibold text-center shadow-md flex items-center justify-center gap-1.5">
                                 <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
                                 </svg><span>Có sẵn gói thuê toàn quốc: {{ product.rental_price }} / 45 ngày</span></div>
                         </div>
-                        <div
-                            class="bg-[#FAF9F5] rounded-xl p-3.5 border border-[#E8E6DF] flex items-start gap-2.5 text-xs text-[#5A574F]">
+                        <div class="bg-[#FAF9F5] rounded-xl p-3.5 border border-[#E8E6DF] flex items-start gap-2.5 text-xs text-[#5A574F]">
                             <svg class="w-4 h-4 text-[#E05A38] shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>
                             </svg>
                             <div>
                                 <div class="font-semibold text-[#1C1C1E]">Vị trí lưu kho hiện tại:</div>
-                                <div>Kho CheepHub Tân Bình, TP.HCM</div>
-                                <div class="text-[11px] text-[#8C877D] mt-0.5">Hỗ trợ đến đọc thử trực tiếp tại quầy hoặc đặt
-                                    giao hàng hỏa tốc trong 2h.</div>
+                                <div>{{ product.warehouse_name }}{{ product.warehouse_location }}</div>
+                                <div class="text-[11px] text-[#8C877D] mt-0.5">Hỗ trợ đến đọc thử trực tiếp tại quầy hoặc đặt giao hàng hỏa tốc trong 2h.</div>
                             </div>
                         </div>
                     </div>
-                    <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+                    <!-- Right: product info (Fahasa-style) -->
+                    <div class="lg:col-span-7 flex flex-col space-y-5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 bg-[#FAF9F5] border border-[#DDD9CE] text-[#706D65] rounded-md text-[11px] font-medium">{{ product.category }}</span>
+                            <span class="text-[11px] text-[#8C877D]">#{{ product.sku }}</span>
+                        </div>
+                        <h1 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1C1C1E] leading-snug">{{ product.name }}</h1>
+
+                        <!-- Compact info list (Fahasa style) -->
+                        <div class="space-y-1.5 text-xs text-[#5A574F] border-b border-[#F0EFEA] pb-4">
+                            <div class="flex gap-2"><span class="w-24 shrink-0 text-[#8C877D]">Nhà cung cấp:</span><span class="font-medium text-[#1C1C1E]">{{ product.brand }}</span></div>
+                            <div class="flex gap-2"><span class="w-24 shrink-0 text-[#8C877D]">Tác giả:</span><span class="font-medium text-[#1C1C1E]">{{ product.author }}</span></div>
+                            <div class="flex gap-2"><span class="w-24 shrink-0 text-[#8C877D]">NXB:</span><span class="font-medium text-[#1C1C1E]">{{ product.publisher }}</span></div>
+                            <div class="flex gap-2"><span class="w-24 shrink-0 text-[#8C877D]">Năm XB:</span><span class="font-medium text-[#1C1C1E]">{{ product.year }}</span></div>
+                            <div class="flex gap-2"><span class="w-24 shrink-0 text-[#8C877D]">Số trang:</span><span class="font-medium text-[#1C1C1E]">{{ product.pages }} trang</span></div>
+                        </div>
+
+                        <!-- Rating + sold -->
+                        <div class="flex flex-wrap items-center gap-3 text-xs text-[#706D65]">
+                            <div class="flex items-center gap-1">
+                                <span class="text-amber-400">★★★★★</span>
+                                <span class="text-[#8C877D]">(0 đánh giá)</span>
+                            </div>
+                            <span class="text-[#DDD9CE]">|</span>
+                            <span>Đã bán <strong class="text-[#1C1C1E]">0</strong></span>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="flex flex-wrap items-baseline gap-3">
+                            <span class="font-mono text-2xl sm:text-3xl font-bold text-[#E05A38]">{{ product.sale_price }}</span>
+                            <span class="font-mono text-sm text-[#A09C91] line-through">{{ product.price }}</span>
+                            <span class="text-xs font-bold bg-[#1C1C1E] text-white px-2 py-0.5 rounded">-{{ product.discount_percent }}%</span>
+                        </div>
+
+                        <!-- Condition note -->
+                        <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs text-amber-950">
+                            <div class="font-semibold flex items-center gap-1.5 mb-1">Tình trạng: {{ product.condition }}</div>
+                            <p class="text-[11px] text-amber-900 leading-relaxed">{{ product.condition_note }}</p>
+                        </div>
+
+                        <!-- Choose receive method -->
                         <div>
-                            <div class="flex flex-wrap items-center gap-2 mb-2"><span
-                                    class="px-2.5 py-0.5 bg-[#FAF9F5] border border-[#DDD9CE] text-[#706D65] rounded-md text-[11px] font-medium">{{ product.category }}</span><span class="text-[11px] text-[#8C877D]">#{{ product.category }}</span><span class="text-[11px] text-[#8C877D]">#{{ product.brand }}</span><span
-                                    class="text-[11px] text-[#8C877D]">#{{ product.sku }}</span></div>
-                            <h1 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1C1C1E] leading-snug">{{ product.name }}</h1>
-                            <div
-                                class="mt-3 flex flex-wrap items-center gap-4 text-xs text-[#706D65] pb-4 border-b border-[#F0EFEA]">
-                                <div>Tác giả: <strong class="text-[#1C1C1E]">{{ product.author }}</strong></div><span>·</span>
-                                <div>NXB: <strong class="text-[#1C1C1E]">{{ product.publisher }}</strong></div><span>·</span>
-                                <div>Năm XB: <strong class="text-[#1C1C1E]">{{ product.year }}</strong></div><span>·</span>
-                                <div>Số trang: <strong class="text-[#1C1C1E]">{{ product.pages }} trang</strong></div>
-                            </div>
-                            <div class="mt-4 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs text-amber-950">
-                                <div class="font-semibold flex items-center gap-1.5 mb-1"><svg class="w-4 h-4 text-amber-700" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
-                                    </svg><span>Tình trạng sách thực tế: {{ product.condition }}</span></div>
-                                <p class="text-[11px] text-amber-900 leading-relaxed">{{ product.condition_note }}</p>
-                            </div>
-                            <div class="mt-6"><label
-                                    class="text-xs font-bold text-[#1C1C1E] block mb-2 uppercase tracking-wider">Chọn hình thức
-                                    nhận sách:</label>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <div data-bp-option="buy"
-                                        class="p-4 rounded-xl border-2 cursor-pointer transition-all border-[#E05A38] bg-[#FAF0ED]/40 shadow-xs order-1">
-                                        <div class="flex items-center justify-between"><span
-                                                class="text-xs font-bold text-[#1C1C1E] flex items-center gap-1.5"><svg
-                                                    class="w-3.5 h-3.5 text-[#E05A38]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
-                                                </svg><span>Mua sở hữu vĩnh viễn</span></span><span
-                                                class="text-[9px] font-bold bg-[#E05A38] text-white px-1.5 py-0.2 rounded uppercase">Khuyên
-                                                dùng</span></div>
-                                        <div class="mt-2 flex items-baseline gap-2"><span
-                                                class="font-mono text-xl font-bold text-[#1C1C1E]">{{ product.sale_price }}</span><span class="font-mono text-xs text-[#A09C91] line-through">{{ product.price }}</span></div>
-                                        <div class="mt-2 text-[11px] text-[#706D65] border-t border-[#F0EFEA] pt-2"><span>Tiết
-                                                kiệm </span><strong class="text-emerald-700 font-mono">{{ product.discount_percent }}%</strong><span> so với giá sách mới xuất bản.</span>
-                                        </div>
-                                    </div>
-                                    <div data-bp-option="rent"
-                                        class="p-4 rounded-xl border-2 cursor-pointer transition-all border-[#E8E6DF] hover:border-[#DDD9CE] bg-white order-2">
-                                        <div class="flex items-center justify-between"><span
-                                                class="text-xs font-bold text-[#1C1C1E] flex items-center gap-1.5"><svg
-                                                    class="w-3.5 h-3.5 text-[#E05A38]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
-                                                </svg><span>Thuê 45 ngày (Tiết kiệm nhất)</span></span></div>
-                                        <div class="mt-2"><span class="font-mono text-xl font-bold text-[#E05A38]">{{ product.rental_price }}</span><span class="text-xs text-[#706D65]"> / 45 ngày
-                                                đọc</span></div>
-                                        <div class="mt-2 text-[11px] text-[#706D65] border-t border-[#F0EFEA] pt-2 space-y-1">
-                                            <div class="flex justify-between"><span>Tiền cọc ban đầu:</span><span
-                                                    class="font-mono font-medium text-[#1C1C1E]">{{ product.deposit }}</span>
-                                            </div>
-                                            <div class="flex justify-between text-emerald-700 font-semibold"><span>Hoàn lại khi
-                                                    trả sách:</span><span class="font-mono">0₫</span></div>
-                                        </div>
+                            <label class="text-xs font-bold text-[#1C1C1E] block mb-2 uppercase tracking-wider">Chọn hình thức nhận sách:</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div data-bp-option="buy" class="p-4 rounded-xl border-2 cursor-pointer transition-all border-[#E05A38] bg-[#FAF0ED]/40 shadow-xs order-1">
+                                    <div class="flex items-center justify-between"><span class="text-xs font-bold text-[#1C1C1E] flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-[#E05A38]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Mua sở hữu vĩnh viễn</span></span><span class="text-[9px] font-bold bg-[#E05A38] text-white px-1.5 py-0.2 rounded uppercase">Khuyên dùng</span></div>
+                                    <div class="mt-2 flex items-baseline gap-2"><span class="font-mono text-xl font-bold text-[#1C1C1E]">{{ product.sale_price }}</span><span class="font-mono text-xs text-[#A09C91] line-through">{{ product.price }}</span></div>
+                                    <div class="mt-2 text-[11px] text-[#706D65] border-t border-[#F0EFEA] pt-2"><span>Tiết kiệm </span><strong class="text-emerald-700 font-mono">{{ product.discount_percent }}%</strong><span> so với giá sách mới xuất bản.</span></div>
+                                </div>
+                                <div data-bp-option="rent" class="p-4 rounded-xl border-2 cursor-pointer transition-all border-[#E8E6DF] hover:border-[#DDD9CE] bg-white order-2">
+                                    <div class="flex items-center justify-between"><span class="text-xs font-bold text-[#1C1C1E] flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-[#E05A38]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Thuê 45 ngày (Tiết kiệm nhất)</span></span></div>
+                                    <div class="mt-2"><span class="font-mono text-xl font-bold text-[#E05A38]">{{ product.rental_price }}</span><span class="text-xs text-[#706D65]"> / 45 ngày đọc</span></div>
+                                    <div class="mt-2 text-[11px] text-[#706D65] border-t border-[#F0EFEA] pt-2 space-y-1">
+                                        <div class="flex justify-between"><span>Tiền cọc ban đầu:</span><span class="font-mono font-medium text-[#1C1C1E]">{{ product.deposit }}</span></div>
+                                        <div class="flex justify-between text-emerald-700 font-semibold"><span>Hoàn lại khi trả sách:</span><span class="font-mono">0₫</span></div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="mt-6 flex flex-wrap items-center gap-3 pt-4 border-t border-[#F0EFEA]"
-                                 id="bp-cart-actions"
-                                 data-product-id="{{ product.id }}"
-                                 data-sku="{{ product.sku }}"
-                                 data-site-id="{{ subsite_id }}"
-                                 data-rent-price="{{ product.rental_price_raw }}"
-                                 data-buy-price="{{ product.sale_price_raw }}"
-                                 data-deposit-price="{{ product.deposit_raw }}"
-                                 data-stock="{{ product.stock }}"
-                                 data-product-image="{{ product.image }}"
-                                 data-product-url="{{ product.url }}"
-                                 data-cart-url="/cart"
-                                 data-product-name="{{ product.name }}">
-                                <div class="flex items-center border border-[#DDD9CE] rounded-xl bg-white p-1 h-12 shrink-0">
-                                    <button type="button" id="bp-qty-dec"
-                                        data-action="qty-dec"
-                                        class="w-8 h-8 rounded-lg hover:bg-[#FAF9F5] flex items-center justify-center font-mono text-base font-bold text-[#4A4A4A] cursor-pointer">-</button>
-                                    <span id="bp-qty" class="w-10 text-center font-mono text-sm font-bold text-[#1C1C1E]">1</span>
-                                    <button type="button" id="bp-qty-inc"
-                                        data-action="qty-inc"
-                                        class="w-8 h-8 rounded-lg hover:bg-[#FAF9F5] flex items-center justify-center font-mono text-base font-bold text-[#4A4A4A] cursor-pointer">+</button>
-                                </div>
-                                <button type="button" id="bp-btn-rent"
-                                    data-action="add-to-cart"
-                                    data-type="rent"
-                                    style="min-width:200px;white-space:nowrap"
-                                    class="flex-1 h-12 px-4 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm bg-[#E05A38] hover:bg-[#c94d2d] text-white cursor-pointer"><svg
-                                        class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
-                                    </svg><span>Thêm vào giỏ thuê ({{ product.deposit }})</span></button>
-                                <button type="button" id="bp-btn-buy"
-                                    data-action="add-to-cart"
-                                    data-type="buy"
-                                    style="white-space:nowrap"
-                                    class="h-12 px-4 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm bg-[#1C1C1E] hover:bg-[#333336] text-white cursor-pointer"><svg
-                                        class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
-                                    </svg><span>Mua sở hữu ({{ product.sale_price }})</span></button>
-                                <button type="button"
-                                    id="bp-btn-calc"
-                                    style="white-space:nowrap"
-                                    class="h-12 px-4 bg-[#FAF9F5] hover:bg-[#EFECE6] border border-[#DDD9CE] rounded-xl text-xs font-medium text-[#1C1C1E] flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0"
-                                    title="Mở công cụ tính tiền cọc chi tiết"><svg class="w-4 h-4 text-[#E05A38]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>
-                                    </svg><span class="hidden sm:inline">Tính cọc</span></button>
+                        </div>
+
+                        <!-- Cart actions (keep IDs/data for JS) -->
+                        <div class="mt-2 flex flex-wrap items-center gap-3 pt-4 border-t border-[#F0EFEA]"
+                             id="bp-cart-actions"
+                             data-product-id="{{ product.id }}"
+                             data-sku="{{ product.sku }}"
+                             data-site-id="{{ subsite_id }}"
+                             data-rent-price="{{ product.rental_price_raw }}"
+                             data-buy-price="{{ product.sale_price_raw }}"
+                             data-deposit-price="{{ product.deposit_raw }}"
+                             data-stock="{{ product.stock }}"
+                             data-product-image="{{ product.image }}"
+                             data-product-url="{{ product.url }}"
+                             data-cart-url="/cart"
+                             data-product-name="{{ product.name }}">
+                            <div class="flex items-center border border-[#DDD9CE] rounded-xl bg-white p-1 h-12 shrink-0">
+                                <button type="button" id="bp-qty-dec" data-action="qty-dec" class="w-8 h-8 rounded-lg hover:bg-[#FAF9F5] flex items-center justify-center font-mono text-base font-bold text-[#4A4A4A] cursor-pointer">-</button>
+                                <span id="bp-qty" class="w-10 text-center font-mono text-sm font-bold text-[#1C1C1E]">1</span>
+                                <button type="button" id="bp-qty-inc" data-action="qty-inc" class="w-8 h-8 rounded-lg hover:bg-[#FAF9F5] flex items-center justify-center font-mono text-base font-bold text-[#4A4A4A] cursor-pointer">+</button>
                             </div>
+                            <button type="button" id="bp-btn-rent" data-action="add-to-cart" data-type="rent" style="min-width:200px;white-space:nowrap" class="flex-1 h-12 px-4 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm bg-[#E05A38] hover:bg-[#c94d2d] text-white cursor-pointer">
+                                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                                <span>Thêm vào giỏ thuê ({{ product.deposit }})</span>
+                            </button>
+                            <button type="button" id="bp-btn-buy" data-action="add-to-cart" data-type="buy" style="white-space:nowrap" class="h-12 px-4 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm bg-[#1C1C1E] hover:bg-[#333336] text-white cursor-pointer">
+                                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                                <span>Mua sở hữu ({{ product.sale_price }})</span>
+                            </button>
+                            <button type="button" id="bp-btn-calc" style="white-space:nowrap" class="h-12 px-4 bg-[#FAF9F5] hover:bg-[#EFECE6] border border-[#DDD9CE] rounded-xl text-xs font-medium text-[#1C1C1E] flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0" title="Mở công cụ tính tiền cọc chi tiết">
+                                <svg class="w-4 h-4 text-[#E05A38]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+                                <span class="hidden sm:inline">Tính cọc</span>
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
             <!-- /wp:group -->
-        </div>
-        <!-- /wp:group -->
-    </div>
-    <!-- /wp:group -->
+
+            <!-- Shipping policy cards (Fahasa style) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+                <div class="bg-white rounded-2xl border border-[#DDD9CE] shadow-sm p-5 space-y-2">
+                    <div class="font-serif text-sm font-bold text-[#1C1C1E]">Giao nhanh và uy tín</div>
+                    <p class="text-[11px] text-[#706D65] leading-relaxed">Giao nhanh trong ngày tại TP.HCM và Hà Nội. Miễn phí vận chuyển cho đơn đủ điều kiện.</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-[#DDD9CE] shadow-sm p-5 space-y-2">
+                    <div class="font-serif text-sm font-bold text-[#1C1C1E]">Đổi trả miễn phí 30 ngày</div>
+                    <p class="text-[11px] text-[#706D65] leading-relaxed">Hỗ trợ đổi trả toàn quốc trong 30 ngày, thu hồi miễn phí tại nhà.</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-[#DDD9CE] shadow-sm p-5 space-y-2">
+                    <div class="font-serif text-sm font-bold text-[#1C1C1E]">Khách sỉ</div>
+                    <p class="text-[11px] text-[#706D65] leading-relaxed">Ưu đãi chiết khấu tốt hơn khi mua số lượng lớn. Hotline: 093.133.5634.</p>
+                </div>
+            </div>
+
+            <!-- Details table (Fahasa: Thông tin chi tiết) -->
+            <div class="bg-white rounded-2xl border border-[#DDD9CE] shadow-sm p-6 sm:p-8 mb-10">
+                <h2 class="font-serif text-xl font-bold text-[#1C1C1E] mb-4">Thông tin chi tiết</h2>
+                <div class="divide-y divide-[#F0EFEA] text-xs">
+                    <div class="flex py-2.5"><span class="w-40 shrink-0 text-[#8C877D]">Mã hàng</span><span class="font-mono text-[#1C1C1E]">{{ product.sku }}</span></div>
+                    <div class="flex py-2.5"><span class="w-40 shrink-0 text-[#8C877D]">Tác giả</span><span class="text-[#1C1C1E]">{{ product.author }}</span></div>
+                    <div class="flex py-2.5"><span class="w-40 shrink-0 text-[#8C877D]">NXB</span><span class="text-[#1C1C1E]">{{ product.publisher }}</span></div>
+                    <div class="flex py-2.5"><span class="w-40 shrink-0 text-[#8C877D]">Năm XB</span><span class="text-[#1C1C1E]">{{ product.year }}</span></div>
+                    <div class="flex py-2.5"><span class="w-40 shrink-0 text-[#8C877D]">Số trang</span><span class="text-[#1C1C1E]">{{ product.pages }} trang</span></div>
+                    <div class="flex py-2.5"><span class="w-40 shrink-0 text-[#8C877D]">Tình trạng</span><span class="text-[#1C1C1E]">{{ product.condition }}</span></div>
+                    <div class="flex py-2.5"><span class="w-40 shrink-0 text-[#8C877D]">Vị trí lưu kho</span><span class="text-[#1C1C1E]">{{ product.warehouse_name }}</span></div>
+                    <div class="flex py-2.5"><span class="w-40 shrink-0 text-[#8C877D]">Số lượng tại kho</span><span class="text-[#1C1C1E]">{{ product.stock_label }}</span></div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="bg-white rounded-2xl border border-[#DDD9CE] shadow-sm p-6 sm:p-8 mb-10">
+                <h2 class="font-serif text-xl font-bold text-[#1C1C1E] mb-4">Mô tả sản phẩm</h2>
+                <div class="text-sm text-[#4A4A4A] leading-relaxed whitespace-pre-line">{{ product.description }}</div>
+            </div>
+
+            <!-- Reviews placeholder (Fahasa style) -->
+            <div class="bg-white rounded-2xl border border-[#DDD9CE] shadow-sm p-6 sm:p-8 mb-10">
+                <h2 class="font-serif text-xl font-bold text-[#1C1C1E] mb-4">Đánh giá sản phẩm</h2>
+                <div class="text-center py-8 text-sm text-[#706D65]">Chưa có đánh giá nào. Hãy là người đầu tiên đánh giá sản phẩm này.</div>
+            </div>
+
     <!-- wp:group {"className":"bg-[#FAF9F5] py-10","layout":{"type":"constrained"}} -->
     <section class="bg-[#FAF9F5] py-10 wp-block-group">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
