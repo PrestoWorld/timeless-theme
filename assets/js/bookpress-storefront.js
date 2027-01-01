@@ -318,6 +318,7 @@
       var rentCount = Number(data.rent_count || 0);
       var rentFee = Number(data.rent_fee || 20000);
       var rentalFeeTotal = Number(data.rental_fee_total || 0);
+      var refundTotal = Number(data.refund_total || 0);
       var total = Number(data.total || 0);
       updateBadge(count);
 
@@ -359,7 +360,7 @@
               '</div>' +
               '<div class="text-right shrink-0">' +
                 '<div class="font-mono text-sm sm:text-base font-bold text-[#1C1C1E]">' + formatVnd(unitPrice * itemQty) + '</div>' +
-                '<div class="font-mono text-[11px] text-[#8C877D]">' + formatVnd(unitPrice) + ' / cuốn</div>' +
+                '<div class="font-mono text-[11px] text-[#8C877D]">' + formatVnd(unitPrice) + (isRent ? ' tiền cọc' : ' / cuốn') + '</div>' +
               '</div>' +
             '</div>' +
             '<div class="flex items-center justify-between pt-1">' +
@@ -375,7 +376,8 @@
       }).join('');
 
       var feeRow = rentCount > 0
-        ? '<div class="flex justify-between text-xs text-[#706D65]"><span>Phí thuê 45 ngày (' + rentCount + ' × ' + formatVnd(rentFee) + '):</span><span class="font-mono font-semibold text-[#1C1C1E]">' + formatVnd(rentalFeeTotal) + '</span></div>'
+        ? '<div class="flex justify-between text-xs text-[#706D65]"><span>Phí thuê 45 ngày (' + rentCount + ' × ' + formatVnd(rentFee) + ', trừ vào cọc khi trả sách):</span><span class="font-mono font-semibold text-[#1C1C1E]">' + formatVnd(rentalFeeTotal) + '</span></div>' +
+          '<div class="flex justify-between text-xs text-emerald-700"><span>Hoàn lại khi trả sách (dự kiến):</span><span class="font-mono font-semibold">' + formatVnd(refundTotal) + '</span></div>'
         : '';
 
       cartContainer.innerHTML =
@@ -478,6 +480,7 @@
       var rentCount = Number(data.rent_count || 0);
       var rentFee = Number(data.rent_fee || 20000);
       var rentalFeeTotal = Number(data.rental_fee_total || 0);
+      var refundTotal = Number(data.refund_total || 0);
       var total = Number(data.total || 0);
       updateBadge(count);
 
@@ -506,7 +509,8 @@
       }).join('');
 
       var rentFeeRow = rentCount > 0
-        ? '<div class="flex justify-between text-xs"><span class="text-[#706D65]">Phí thuê 45 ngày (' + rentCount + ' × ' + formatVnd(rentFee) + '):</span><span class="font-mono font-bold text-[#E05A38]">' + formatVnd(rentalFeeTotal) + '</span></div>'
+        ? '<div class="flex justify-between text-xs"><span class="text-[#706D65]">Phí thuê 45 ngày (' + rentCount + ' × ' + formatVnd(rentFee) + ', trừ vào cọc khi trả sách):</span><span class="font-mono font-bold text-[#E05A38]">' + formatVnd(rentalFeeTotal) + '</span></div>' +
+          '<div class="flex justify-between text-xs"><span class="text-emerald-700">Hoàn lại khi trả sách (dự kiến):</span><span class="font-mono font-bold text-emerald-700">' + formatVnd(refundTotal) + '</span></div>'
         : '';
 
       ckBody.innerHTML =

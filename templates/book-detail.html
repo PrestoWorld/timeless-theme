@@ -305,7 +305,7 @@
                                     <div class="mt-2"><span class="font-mono text-xl font-bold text-[#E05A38]">{{ product.rental_price }}</span><span class="text-xs text-[#706D65]"> / 45 ngày đọc</span></div>
                                     <div class="mt-2 text-[11px] text-[#706D65] border-t border-[#F0EFEA] pt-2 space-y-1">
                                         <div class="flex justify-between"><span>Tiền cọc ban đầu:</span><span class="font-mono font-medium text-[#1C1C1E]">{{ product.deposit }}</span></div>
-                                        <div class="flex justify-between text-emerald-700 font-semibold"><span>Hoàn lại khi trả sách:</span><span class="font-mono">0₫</span></div>
+                                        <div class="flex justify-between text-emerald-700 font-semibold"><span>Hoàn lại khi trả sách:</span><span class="font-mono">{{ product.refund }}</span></div>
                                     </div>
                                 </div>
                             </div>
@@ -390,6 +390,9 @@
                 <h2 class="font-serif text-xl font-bold text-[#1C1C1E] mb-4">Đánh giá sản phẩm</h2>
                 <div class="text-center py-8 text-sm text-[#706D65]">Chưa có đánh giá nào. Hãy là người đầu tiên đánh giá sản phẩm này.</div>
             </div>
+
+        <!-- /wp:group -->
+    <!-- /wp:group -->
 
     <!-- wp:group {"className":"bg-[#FAF9F5] py-10","layout":{"type":"constrained"}} -->
     <section class="bg-[#FAF9F5] py-10 wp-block-group">
