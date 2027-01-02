@@ -164,6 +164,22 @@
     if (dec) dec.addEventListener('click', function () { setQty(qty - 1); });
 
     var optionCards = document.querySelectorAll('[data-bp-option]');
+    var priceBlocks = document.querySelectorAll('[data-bp-price]');
+    var rentBtn = document.getElementById('bp-btn-rent');
+    var buyBtn = document.getElementById('bp-btn-buy');
+
+    function setButtonState(button, active, activeClasses, activeHoverClasses) {
+      if (!button) return;
+      button.classList.toggle('bg-white', !active);
+      button.classList.toggle('hover:bg-[#FAF9F5]', !active);
+      button.classList.toggle('text-[#1C1C1E]', !active);
+      button.classList.toggle('border', !active);
+      button.classList.toggle('border-[#DDD9CE]', !active);
+      button.classList.toggle('shadow-sm', active);
+      activeClasses.forEach(function (cls) { button.classList.toggle(cls, active); });
+      activeHoverClasses.forEach(function (cls) { button.classList.toggle(cls, active); });
+    }
+
     function selectOption(mode) {
       optionCards.forEach(function (card) {
         var isSelected = card.getAttribute('data-bp-option') === mode;
@@ -173,6 +189,15 @@
         card.classList.toggle('border-[#E8E6DF]', !isSelected);
         card.classList.toggle('bg-white', !isSelected);
       });
+
+      priceBlocks.forEach(function (block) {
+        var isSelected = block.getAttribute('data-bp-price') === mode;
+        block.classList.toggle('hidden', !isSelected);
+      });
+
+      var rentActive = mode === 'rent';
+      setButtonState(rentBtn, rentActive, ['bg-[#E05A38]', 'text-white'], ['hover:bg-[#c94d2d]']);
+      setButtonState(buyBtn, !rentActive, ['bg-[#1C1C1E]', 'text-white'], ['hover:bg-[#333336]']);
     }
     optionCards.forEach(function (card) {
       card.addEventListener('click', function () {
@@ -180,6 +205,7 @@
         if (mode) selectOption(mode);
       });
     });
+    selectOption('buy');
 
     var stock = parseInt(box.getAttribute('data-stock') || '0', 10);
     var soldOut = !(stock > 0);
@@ -650,5 +676,154 @@
           ckBody.innerHTML = '<div class="p-6 bg-white rounded-2xl border border-rose-200 text-rose-800 text-sm">' + escapeHtml(err.message) + '</div>';
         }
       });
+  }
+
+  // ── CALCULATOR PAGE ─────────────────────────────────────────────────
+  var calcPriceRange = document.getElementById('calc-price-range');
+  if (calcPriceRange) {
+    var RENTAL_DAYS = 45;
+    var FEE_RATE = 0.20;
+    var MIN_FEE = 5000;
+    var MAX_FEE_RATE = 0.40;
+    var MIN_RISK_FACTOR = 0.80;
+    var MAX_RISK_FACTOR = 1.20;
+
+    var calcPriceDisplay = document.getElementById('calc-price-display');
+    var calcQtyDisplay = document.getElementById('calc-qty-display');
+    var calcQtyButtons = document.querySelectorAll('[data-calc-qty]');
+    var calcConditionButtons = document.querySelectorAll('[data-calc-condition]');
+    var calcDepositTotal = document.getElementById('calc-deposit-total');
+    var calcFeeTotal = document.getElementById('calc-fee-total');
+    var calcRefundTotal = document.getElementById('calc-refund-total');
+    var calcQtyLabel = document.getElementById('calc-qty-label');
+    var calcFeeQty = document.getElementById('calc-fee-qty');
+    var calcDailyCost = document.getElementById('calc-daily-cost');
+    var calcSavingsNote = document.getElementById('calc-savings-note');
+    var calcBack = document.getElementById('calc-back');
+
+    var calcState = {
+      price: parseInt(calcPriceRange.value || '90000', 10),
+      qty: 2,
+      condition: 'normal'
+    };
+
+    function calcRoundThousand(amount) {
+      return Math.round(amount / 1000) * 1000;
+    }
+
+    // Mirrors RentalPricing::quote() with default options.
+    function quoteRental(price, quantity, condition) {
+      var p = Math.max(0, price);
+      var qty = Math.max(1, quantity);
+
+      if (p === 0) {
+        return { price: 0, quantity: qty, fee: 0, feePerBook: 0, deposit: 0, refund: 0 };
+      }
+
+      var cap = p * MAX_FEE_RATE;
+      var rawBase = Math.min(Math.max(p * FEE_RATE, MIN_FEE), cap);
+      var baseFee = Math.min(calcRoundThousand(rawBase), cap);
+      var feeByDays = Math.max(MIN_FEE, baseFee);
+
+      var risk = 1.0;
+      if (condition === 'like_new') {
+        risk *= 1.10;
+      } else if (condition === 'worn') {
+        risk *= 0.90;
+      }
+      if (qty >= 2) {
+        risk *= Math.max(0.80, 1.0 - 0.10 * qty);
+      }
+      risk = Math.min(Math.max(risk, MIN_RISK_FACTOR), MAX_RISK_FACTOR);
+
+      var feePerBook = feeByDays * risk;
+      feePerBook = Math.min(Math.max(feePerBook, MIN_FEE), cap);
+      if (cap < MIN_FEE) feePerBook = cap;
+      feePerBook = Math.min(calcRoundThousand(feePerBook), cap);
+      feePerBook = Math.round(feePerBook);
+
+      var feeTotal = feePerBook * qty;
+      var deposit = Math.round(p) * qty;
+
+      return {
+        price: p,
+        quantity: qty,
+        fee: feeTotal,
+        feePerBook: feePerBook,
+        deposit: deposit,
+        refund: Math.max(0, deposit - feeTotal)
+      };
+    }
+
+    function updateCalculator() {
+      var quote = quoteRental(calcState.price, calcState.qty, calcState.condition);
+
+      if (calcPriceDisplay) calcPriceDisplay.textContent = formatVnd(calcState.price);
+      if (calcQtyDisplay) calcQtyDisplay.textContent = calcState.qty + ' cuốn';
+      if (calcDepositTotal) calcDepositTotal.textContent = formatVnd(quote.deposit);
+      if (calcFeeTotal) calcFeeTotal.textContent = '- ' + formatVnd(quote.fee);
+      if (calcRefundTotal) calcRefundTotal.textContent = formatVnd(quote.refund);
+      if (calcQtyLabel) calcQtyLabel.textContent = calcState.qty + ' cuốn';
+      if (calcFeeQty) calcFeeQty.textContent = String(calcState.qty);
+      if (calcDailyCost) {
+        calcDailyCost.textContent = '~ ' + Math.round(quote.feePerBook / RENTAL_DAYS).toLocaleString('vi-VN') + '₫ / ngày / cuốn';
+      }
+      if (calcSavingsNote && quote.price > 0) {
+        var savedPercent = Math.max(0, Math.round((1 - quote.feePerBook / quote.price) * 100));
+        calcSavingsNote.textContent = 'Rẻ hơn khoảng ' + savedPercent + '% so với mua sách mới.';
+      }
+    }
+
+    function setActiveButton(button, active, activeClasses, inactiveClasses) {
+      activeClasses.forEach(function (cls) { button.classList.toggle(cls, active); });
+      inactiveClasses.forEach(function (cls) { button.classList.toggle(cls, !active); });
+    }
+
+    calcPriceRange.addEventListener('input', function () {
+      calcState.price = parseInt(calcPriceRange.value || '0', 10);
+      updateCalculator();
+    });
+
+    calcQtyButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        calcState.qty = parseInt(button.getAttribute('data-calc-qty') || '1', 10);
+        calcQtyButtons.forEach(function (btn) {
+          setActiveButton(
+            btn,
+            btn === button,
+            ['bg-[#1C1C1E]', 'text-white', 'border-[#1C1C1E]', 'shadow-2xs'],
+            ['bg-[#FAF9F5]', 'hover:bg-[#EFECE6]', 'border-[#DDD9CE]', 'text-[#4A4A4A]']
+          );
+        });
+        updateCalculator();
+      });
+    });
+
+    calcConditionButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        calcState.condition = button.getAttribute('data-calc-condition') || 'normal';
+        calcConditionButtons.forEach(function (btn) {
+          setActiveButton(
+            btn,
+            btn === button,
+            ['border-emerald-600', 'bg-emerald-50/70', 'text-emerald-950', 'font-semibold'],
+            ['border-[#E8E6DF]', 'bg-white', 'text-[#706D65]']
+          );
+        });
+        updateCalculator();
+      });
+    });
+
+    if (calcBack) {
+      calcBack.addEventListener('click', function () {
+        if (window.history.length > 1) {
+          window.history.back();
+          return;
+        }
+        window.location.href = '/catalog';
+      });
+    }
+
+    updateCalculator();
   }
 })();

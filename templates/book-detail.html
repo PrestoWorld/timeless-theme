@@ -279,10 +279,15 @@
                         </div>
 
                         <!-- Price -->
-                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <div data-bp-price="buy" class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                             <span class="font-mono text-2xl sm:text-3xl font-bold text-[#E05A38]">{{ product.sale_price }}</span>
                             <span class="font-mono text-sm text-[#A09C91] line-through">{{ product.price }}</span>
                             <span class="text-xs font-bold bg-[#1C1C1E] text-white px-2 py-0.5 rounded">-{{ product.discount_percent }}%</span>
+                        </div>
+                        <div data-bp-price="rent" class="hidden flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
+                            <span class="font-mono text-2xl sm:text-3xl font-bold text-[#E05A38]">{{ product.rental_price }}</span>
+                            <span class="text-sm text-[#706D65]">/ 45 ngày đọc</span>
+                            <span class="text-xs font-medium text-[#5A574F] bg-[#FAF9F5] border border-[#DDD9CE] px-2 py-0.5 rounded">Cọc {{ product.deposit }} · Hoàn {{ product.refund }}</span>
                         </div>
 
                         <!-- Condition note -->
@@ -340,9 +345,9 @@
                                 </button>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <button type="button" id="bp-btn-rent" data-action="add-to-cart" data-type="rent" class="w-full h-12 px-4 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm bg-[#E05A38] hover:bg-[#c94d2d] text-white cursor-pointer">
+                                <button type="button" id="bp-btn-rent" data-action="add-to-cart" data-type="rent" class="w-full h-12 px-4 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 bg-white hover:bg-[#FAF9F5] text-[#1C1C1E] border border-[#DDD9CE] cursor-pointer">
                                     <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-                                    <span>Thêm vào giỏ thuê ({{ product.deposit }})</span>
+                                    <span>Thêm vào giỏ thuê (cọc {{ product.deposit }})</span>
                                 </button>
                                 <button type="button" id="bp-btn-buy" data-action="add-to-cart" data-type="buy" class="w-full h-12 px-4 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm bg-[#1C1C1E] hover:bg-[#333336] text-white cursor-pointer">
                                     <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
