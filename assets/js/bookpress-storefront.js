@@ -316,7 +316,6 @@
       var count = Number(data.item_count || 0);
       var subtotal = Number(data.subtotal || 0);
       var rentCount = Number(data.rent_count || 0);
-      var rentFee = Number(data.rent_fee || 20000);
       var rentalFeeTotal = Number(data.rental_fee_total || 0);
       var refundTotal = Number(data.refund_total || 0);
       var total = Number(data.total || 0);
@@ -329,7 +328,7 @@
               '<svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>' +
             '</div>' +
             '<h2 class="font-serif text-2xl font-bold text-[#1C1C1E]">Giỏ hàng BookPress đang trống</h2>' +
-            '<p class="text-xs sm:text-sm text-[#706D65] max-w-md mx-auto">Hãy khám phá tủ sách và chọn mua hoặc thuê sách 20.000₫/45 ngày.</p>' +
+            '<p class="text-xs sm:text-sm text-[#706D65] max-w-md mx-auto">Hãy khám phá tủ sách và chọn mua hoặc thuê sách 45 ngày với phí theo giá từng cuốn.</p>' +
             '<a href="' + escapeHtml(catalogUrl) + '" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#E05A38] hover:bg-[#c94d2d] text-white text-sm font-semibold transition-colors shadow-sm">Khám phá tủ sách</a>' +
           '</div>';
         return;
@@ -376,7 +375,7 @@
       }).join('');
 
       var feeRow = rentCount > 0
-        ? '<div class="flex justify-between text-xs text-[#706D65]"><span>Phí thuê 45 ngày (' + rentCount + ' × ' + formatVnd(rentFee) + ', trừ vào cọc khi trả sách):</span><span class="font-mono font-semibold text-[#1C1C1E]">' + formatVnd(rentalFeeTotal) + '</span></div>' +
+        ? '<div class="flex justify-between text-xs text-[#706D65]"><span>Phí thuê 45 ngày (trừ vào cọc khi trả sách):</span><span class="font-mono font-semibold text-[#1C1C1E]">' + formatVnd(rentalFeeTotal) + '</span></div>' +
           '<div class="flex justify-between text-xs text-emerald-700"><span>Hoàn lại khi trả sách (dự kiến):</span><span class="font-mono font-semibold">' + formatVnd(refundTotal) + '</span></div>'
         : '';
 
@@ -478,7 +477,6 @@
       var count = Number(data.item_count || 0);
       var subtotal = Number(data.subtotal || 0);
       var rentCount = Number(data.rent_count || 0);
-      var rentFee = Number(data.rent_fee || 20000);
       var rentalFeeTotal = Number(data.rental_fee_total || 0);
       var refundTotal = Number(data.refund_total || 0);
       var total = Number(data.total || 0);
@@ -509,7 +507,7 @@
       }).join('');
 
       var rentFeeRow = rentCount > 0
-        ? '<div class="flex justify-between text-xs"><span class="text-[#706D65]">Phí thuê 45 ngày (' + rentCount + ' × ' + formatVnd(rentFee) + ', trừ vào cọc khi trả sách):</span><span class="font-mono font-bold text-[#E05A38]">' + formatVnd(rentalFeeTotal) + '</span></div>' +
+        ? '<div class="flex justify-between text-xs"><span class="text-[#706D65]">Phí thuê 45 ngày (trừ vào cọc khi trả sách):</span><span class="font-mono font-bold text-[#E05A38]">' + formatVnd(rentalFeeTotal) + '</span></div>' +
           '<div class="flex justify-between text-xs"><span class="text-emerald-700">Hoàn lại khi trả sách (dự kiến):</span><span class="font-mono font-bold text-emerald-700">' + formatVnd(refundTotal) + '</span></div>'
         : '';
 
